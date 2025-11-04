@@ -1,7 +1,7 @@
-# InvestIQ
+# ZephyrGuard
 Canada DevOps Community of Practice Hackathon Toronto - Team 2
 
-Project Name - InvestIQ
+Project Name - ZephyrGuard
 
 Team Mentor - Ravi Bhargava
 

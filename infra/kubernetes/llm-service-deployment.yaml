@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: llm-service
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: llm-service
     component: llm
@@ -20,28 +20,28 @@ spec:
       containers:
         - name: llm-service
           # Using AWS ECR (hackathon account)
-          image: 466650003123.dkr.ecr.us-east-1.amazonaws.com/investiq-llm-service:latest
+          image: 466650003123.dkr.ecr.us-east-1.amazonaws.com/zephyrguard-llm-service:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
               name: http
           envFrom:
             - configMapRef:
-                name: investiq-config
+                name: zephyrguard-config
             - secretRef:
-                name: investiq-secrets
+                name: zephyrguard-secrets
           env:
             # DATABASE_URL is stored in secrets (same as backend)
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: investiq-secrets
+                  name: zephyrguard-secrets
                   key: DATABASE_URL
             # GOOGLE_API_KEY is stored in secrets
             - name: GOOGLE_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: investiq-secrets
+                  name: zephyrguard-secrets
                   key: GEMINI_API_KEY
           livenessProbe:
             httpGet:
@@ -73,7 +73,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: llm-service
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: llm-service
     component: llm

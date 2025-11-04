@@ -1,6 +1,6 @@
 # Agents Documentation
 
-This document describes the three autonomous agents that power InvestIQ's banking automation system.
+This document describes the three autonomous agents that power ZephyrGuard's banking automation system.
 
 ## Agent Overview
 
@@ -273,7 +273,7 @@ pytest tests/integration/
 python scripts/test_agent.py --agent payment_agent --task test_payment.json
 
 # Monitor agent logs
-kubectl logs -f deployment/payment-agent -n investiq
+kubectl logs -f deployment/payment-agent -n zephyrguard
 ```
 
 ## Agent Development

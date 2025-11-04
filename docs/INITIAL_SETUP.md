@@ -30,7 +30,7 @@ docker --version
 ```
 
 **What it does:**
-- Creates EKS cluster named `investiq-cluster`
+- Creates EKS cluster named `zephyrguard-cluster`
 - Sets up 2x t3.small worker nodes (auto-scales 1-3 nodes)
 - Configures kubectl for the cluster
 - Uses hackathon AWS account
@@ -70,16 +70,16 @@ kubectl apply -f infra/kubernetes/configmap.yaml
 
 ```bash
 # Create the secrets in Kubernetes
-kubectl create secret generic investiq-secrets \
+kubectl create secret generic zephyrguard-secrets \
   --from-literal=gemini-api-key=<your-gemini-key> \
   --from-literal=smtp-host=smtp.gmail.com \
   --from-literal=smtp-port=587 \
   --from-literal=smtp-username=<your-email> \
   --from-literal=smtp-password=<your-app-password> \
-  --from-literal=email-from=noreply@investiq.com \
-  --from-literal=database-user=investiq \
+  --from-literal=email-from=noreply@zephyrguard.com \
+  --from-literal=database-user=zephyrguard \
   --from-literal=database-password=<strong-password-here> \
-  --namespace=investiq
+  --namespace=zephyrguard
 ```
 
 **Deploy PostgreSQL and Redis:**
@@ -95,16 +95,16 @@ kubectl apply -f infra/kubernetes/redis-deployment.yaml
 **Wait for PostgreSQL to be ready:**
 ```bash
 # Check PostgreSQL pod status
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 
 # Wait until STATUS shows "Running" (takes 1-2 minutes)
-kubectl wait --for=condition=ready pod -l app=postgres -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=postgres -n zephyrguard --timeout=300s
 ```
 
 **Verify services:**
 ```bash
-kubectl get pods -n investiq
-kubectl get services -n investiq
+kubectl get pods -n zephyrguard
+kubectl get services -n zephyrguard
 ```
 
 ---
@@ -115,11 +115,11 @@ kubectl get services -n investiq
 
 ```bash
 # 1. Port-forward PostgreSQL service to access from local
-kubectl port-forward -n investiq svc/postgres 5432:5432 &
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432 &
 PF_PID=$!
 
 # 2. Set DATABASE_URL (use the password you set in secrets)
-export DATABASE_URL=postgresql://investiq:<your-db-password>@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:<your-db-password>@localhost:5432/zephyrguard_db
 
 # 3. Go to backend directory
 cd backend
@@ -144,8 +144,8 @@ kubectl run -it --rm psql-client \
   --image=postgres:15-alpine \
   --restart=Never \
   --env="PGPASSWORD=<your-db-password>" \
-  -n investiq \
-  -- psql -h postgres -U investiq -d investiq_db
+  -n zephyrguard \
+  -- psql -h postgres -U zephyrguard -d zephyrguard_db
 
 # Then run SQL commands inside:
 # CREATE TABLE transactions (...);
@@ -161,10 +161,10 @@ kubectl run -it --rm psql-client \
 ```bash
 # 1. Make sure port-forward is still running (from Step 3)
 # If not, restart it:
-kubectl port-forward -n investiq svc/postgres 5432:5432 &
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432 &
 
 # 2. Ensure DATABASE_URL is set
-export DATABASE_URL=postgresql://investiq:<your-db-password>@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:<your-db-password>@localhost:5432/zephyrguard_db
 
 # 3. Load CSV data
 cd backend
@@ -184,8 +184,8 @@ kubectl run -it --rm psql-client \
   --image=postgres:15-alpine \
   --restart=Never \
   --env="PGPASSWORD=<your-db-password>" \
-  -n investiq \
-  -- psql -h postgres -U investiq -d investiq_db \
+  -n zephyrguard \
+  -- psql -h postgres -U zephyrguard -d zephyrguard_db \
   -c "SELECT COUNT(*) FROM transactions;"
 ```
 
@@ -212,8 +212,8 @@ kubectl apply -f infra/kubernetes/security-agent-deployment.yaml
 kubectl apply -f infra/kubernetes/credit-agent-deployment.yaml
 
 # 4. Check deployment status
-kubectl get pods -n investiq
-kubectl get services -n investiq
+kubectl get pods -n zephyrguard
+kubectl get services -n zephyrguard
 ```
 
 ---
@@ -227,18 +227,18 @@ kubectl get services -n investiq
 # 2. Deploy infrastructure
 kubectl apply -f infra/kubernetes/namespace.yaml
 kubectl apply -f infra/kubernetes/configmap.yaml
-kubectl create secret generic investiq-secrets ...  # (create secrets)
+kubectl create secret generic zephyrguard-secrets ...  # (create secrets)
 
 # 3. Deploy PostgreSQL and Redis
 kubectl apply -f infra/kubernetes/postgres-deployment.yaml
 kubectl apply -f infra/kubernetes/redis-deployment.yaml
 
 # 4. Wait for PostgreSQL to be ready
-kubectl wait --for=condition=ready pod -l app=postgres -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=postgres -n zephyrguard --timeout=300s
 
 # 5. Set up database (port-forward + initialize)
-kubectl port-forward -n investiq svc/postgres 5432:5432 &
-export DATABASE_URL=postgresql://investiq:<password>@localhost:5432/investiq_db
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432 &
+export DATABASE_URL=postgresql://zephyrguard:<password>@localhost:5432/zephyrguard_db
 cd backend && poetry install && poetry run python scripts/init_database.py
 
 # 6. Load CSV data
@@ -269,29 +269,29 @@ aws eks list-clusters --profile hackathon --region us-east-1
 
 ```bash
 # Check pod logs
-kubectl logs postgres-0 -n investiq
+kubectl logs postgres-0 -n zephyrguard
 
 # Check pod events
-kubectl describe pod postgres-0 -n investiq
+kubectl describe pod postgres-0 -n zephyrguard
 
 # Check if secrets exist
-kubectl get secrets -n investiq
+kubectl get secrets -n zephyrguard
 ```
 
 ### Database Connection Fails
 
 ```bash
 # Verify PostgreSQL is accessible
-kubectl port-forward -n investiq svc/postgres 5432:5432 &
-psql postgresql://investiq:<password>@localhost:5432/investiq_db -c "SELECT version();"
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432 &
+psql postgresql://zephyrguard:<password>@localhost:5432/zephyrguard_db -c "SELECT version();"
 
 # Test from inside cluster
 kubectl run -it --rm psql-test \
   --image=postgres:15-alpine \
   --restart=Never \
   --env="PGPASSWORD=<password>" \
-  -n investiq \
-  -- psql -h postgres -U investiq -d investiq_db -c "SELECT 1;"
+  -n zephyrguard \
+  -- psql -h postgres -U zephyrguard -d zephyrguard_db -c "SELECT 1;"
 ```
 
 ---

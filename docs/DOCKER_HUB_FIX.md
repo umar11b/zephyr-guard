@@ -89,7 +89,7 @@ docker-compose ps
 
 # Should show:
 # NAME                STATUS
-# investiq-postgres   Up (healthy)
-# investiq-redis      Up (healthy)
+# zephyrguard-postgres   Up (healthy)
+# zephyrguard-redis      Up (healthy)
 ```
 

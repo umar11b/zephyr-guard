@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "InvestIQ Agent Performance",
-    "tags": ["investiq", "agents", "performance"],
+    "title": "ZephyrGuard Agent Performance",
+    "tags": ["zephyrguard", "agents", "performance"],
     "timezone": "browser",
     "schemaVersion": 27,
     "version": 0,

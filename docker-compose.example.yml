@@ -6,27 +6,27 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:15-alpine
-    container_name: investiq-postgres
+    container_name: zephyrguard-postgres
     environment:
-      POSTGRES_USER: investiq
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-investiq123}
-      POSTGRES_DB: investiq_db
+      POSTGRES_USER: zephyrguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zephyrguard123}
+      POSTGRES_DB: zephyrguard_db
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U investiq"]
+      test: ["CMD-SHELL", "pg_isready -U zephyrguard"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - investiq-network
+      - zephyrguard-network
 
   # Redis Queue
   redis:
     image: redis:7-alpine
-    container_name: investiq-redis
+    container_name: zephyrguard-redis
     ports:
       - "6379:6379"
     volumes:
@@ -37,16 +37,16 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - investiq-network
+      - zephyrguard-network
 
   # Backend API
   backend:
     build:
       context: .
       dockerfile: infra/docker/backend.Dockerfile
-    container_name: investiq-backend
+    container_name: zephyrguard-backend
     environment:
-      DATABASE_URL: postgresql://investiq:${POSTGRES_PASSWORD:-investiq123}@postgres:5432/investiq_db
+      DATABASE_URL: postgresql://zephyrguard:${POSTGRES_PASSWORD:-zephyrguard123}@postgres:5432/zephyrguard_db
       REDIS_URL: redis://redis:6379/0
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SMTP_HOST: ${SMTP_HOST:-}
@@ -64,7 +64,7 @@ services:
     volumes:
       - ./backend:/app/backend:ro
     networks:
-      - investiq-network
+      - zephyrguard-network
     restart: unless-stopped
 
   # Payment Automation Agent
@@ -72,9 +72,9 @@ services:
     build:
       context: .
       dockerfile: infra/docker/payment-agent.Dockerfile
-    container_name: investiq-payment-agent
+    container_name: zephyrguard-payment-agent
     environment:
-      DATABASE_URL: postgresql://investiq:${POSTGRES_PASSWORD:-investiq123}@postgres:5432/investiq_db
+      DATABASE_URL: postgresql://zephyrguard:${POSTGRES_PASSWORD:-zephyrguard123}@postgres:5432/zephyrguard_db
       REDIS_URL: redis://redis:6379/0
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AGENT_NAME: payment_agent
@@ -89,7 +89,7 @@ services:
       backend:
         condition: service_started
     networks:
-      - investiq-network
+      - zephyrguard-network
     restart: unless-stopped
 
   # Security Verification Agent
@@ -97,9 +97,9 @@ services:
     build:
       context: .
       dockerfile: infra/docker/security-agent.Dockerfile
-    container_name: investiq-security-agent
+    container_name: zephyrguard-security-agent
     environment:
-      DATABASE_URL: postgresql://investiq:${POSTGRES_PASSWORD:-investiq123}@postgres:5432/investiq_db
+      DATABASE_URL: postgresql://zephyrguard:${POSTGRES_PASSWORD:-zephyrguard123}@postgres:5432/zephyrguard_db
       REDIS_URL: redis://redis:6379/0
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AGENT_NAME: security_agent
@@ -114,7 +114,7 @@ services:
       backend:
         condition: service_started
     networks:
-      - investiq-network
+      - zephyrguard-network
     restart: unless-stopped
 
   # Credit Optimization Agent
@@ -122,9 +122,9 @@ services:
     build:
       context: .
       dockerfile: infra/docker/credit-agent.Dockerfile
-    container_name: investiq-credit-agent
+    container_name: zephyrguard-credit-agent
     environment:
-      DATABASE_URL: postgresql://investiq:${POSTGRES_PASSWORD:-investiq123}@postgres:5432/investiq_db
+      DATABASE_URL: postgresql://zephyrguard:${POSTGRES_PASSWORD:-zephyrguard123}@postgres:5432/zephyrguard_db
       REDIS_URL: redis://redis:6379/0
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AGENT_NAME: credit_agent
@@ -139,7 +139,7 @@ services:
       backend:
         condition: service_started
     networks:
-      - investiq-network
+      - zephyrguard-network
     restart: unless-stopped
 
 volumes:
@@ -147,5 +147,5 @@ volumes:
   redis_data:
 
 networks:
-  investiq-network:
+  zephyrguard-network:
     driver: bridge

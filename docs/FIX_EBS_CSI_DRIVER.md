@@ -27,7 +27,7 @@ The role exists but needs the AWS-managed policy attached:
 ```bash
 # Get the role ARN
 ROLE_ARN=$(aws eks describe-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1 \
@@ -59,7 +59,7 @@ kubectl get pods -n kube-system | grep ebs-csi
 
 ```bash
 aws eks describe-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1 \
@@ -78,7 +78,7 @@ If the above doesn't work, delete and recreate with proper IAM role:
 ```bash
 # Delete the addon
 aws eks delete-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1
@@ -88,7 +88,7 @@ sleep 60
 
 # Recreate with AWS-managed role (recommended)
 aws eks create-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1 \
@@ -100,7 +100,7 @@ aws eks create-addon \
 ```bash
 # Delete the addon
 aws eks delete-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1
@@ -110,7 +110,7 @@ sleep 60
 
 # Recreate without specifying role (EKS will create it)
 aws eks create-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1
@@ -120,7 +120,7 @@ aws eks create-addon \
 
 Once EBS CSI driver shows `ACTIVE`:
 
-1. **PostgreSQL will start automatically** (check with `kubectl get pods -n investiq`)
+1. **PostgreSQL will start automatically** (check with `kubectl get pods -n zephyrguard`)
 2. **Initialize database** (see `WHEN_YOU_RETURN.md`)
 3. **Load CSV data** (if you have it)
 
@@ -128,13 +128,13 @@ Once EBS CSI driver shows `ACTIVE`:
 
 ```bash
 # Check addon status
-aws eks describe-addon --cluster-name investiq-cluster --addon-name aws-ebs-csi-driver --profile hackathon --region us-east-1 --query 'addon.status' --output text
+aws eks describe-addon --cluster-name zephyrguard-cluster --addon-name aws-ebs-csi-driver --profile hackathon --region us-east-1 --query 'addon.status' --output text
 
 # Check controller pods
 kubectl get pods -n kube-system | grep ebs-csi-controller
 
 # Check PostgreSQL
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 ```
 
 ## 📝 Notes

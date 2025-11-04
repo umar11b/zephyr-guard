@@ -1,6 +1,6 @@
 # Setup Guide
 
-This guide will walk you through setting up the InvestIQ project for local development and production deployment.
+This guide will walk you through setting up the ZephyrGuard project for local development and production deployment.
 
 ## Prerequisites
 
@@ -23,8 +23,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ravindrabhargava/InvestIQ.git
-cd InvestIQ
+git clone https://github.com/ravindrabhargava/ZephyrGuard.git
+cd ZephyrGuard
 ```
 
 ### 2. Backend Setup
@@ -51,8 +51,8 @@ Create a `.env` file in the `backend/` directory:
 
 ```env
 # Database
-DATABASE_URL=postgresql://user:password@localhost:5432/investiq
-# Or for SQLite: sqlite:///./investiq.db
+DATABASE_URL=postgresql://user:password@localhost:5432/zephyrguard
+# Or for SQLite: sqlite:///./zephyrguard.db
 
 # Redis
 REDIS_URL=redis://localhost:6379/0
@@ -133,16 +133,16 @@ npm run dev
 
 ```bash
 # Build backend image
-docker build -t investiq-backend:latest -f infra/docker/backend.Dockerfile .
+docker build -t zephyrguard-backend:latest -f infra/docker/backend.Dockerfile .
 
 # Build payment agent
-docker build -t investiq-payment-agent:latest -f infra/docker/payment-agent.Dockerfile ./agents/payment_agent
+docker build -t zephyrguard-payment-agent:latest -f infra/docker/payment-agent.Dockerfile ./agents/payment_agent
 
 # Build security agent
-docker build -t investiq-security-agent:latest -f infra/docker/security-agent.Dockerfile ./agents/security_agent
+docker build -t zephyrguard-security-agent:latest -f infra/docker/security-agent.Dockerfile ./agents/security_agent
 
 # Build credit agent
-docker build -t investiq-credit-agent:latest -f infra/docker/credit-agent.Dockerfile ./agents/credit_agent
+docker build -t zephyrguard-credit-agent:latest -f infra/docker/credit-agent.Dockerfile ./agents/credit_agent
 ```
 
 ### Run with Docker Compose
@@ -169,7 +169,7 @@ aws configure list
 ```bash
 # Using AWS CLI
 eksctl create cluster \
-  --name investiq-cluster \
+  --name zephyrguard-cluster \
   --region us-east-1 \
   --node-type t3.small \
   --nodes 2 \
@@ -186,7 +186,7 @@ terraform apply
 ### 3. Configure kubectl
 
 ```bash
-aws eks update-kubeconfig --name investiq-cluster --region us-east-1
+aws eks update-kubeconfig --name zephyrguard-cluster --region us-east-1
 
 # Verify connection
 kubectl get nodes
@@ -211,13 +211,13 @@ kubectl apply -f infra/kubernetes/ingress.yaml
 
 ```bash
 # Check pod status
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 
 # Check services
-kubectl get services -n investiq
+kubectl get services -n zephyrguard
 
 # Check logs
-kubectl logs -f deployment/backend -n investiq
+kubectl logs -f deployment/backend -n zephyrguard
 ```
 
 ## CI/CD Setup (GitHub Actions)
@@ -281,7 +281,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:3000
 ### Agents not processing tasks
 
 - Verify Redis queue connection
-- Check agent logs: `kubectl logs -f <pod-name> -n investiq`
+- Check agent logs: `kubectl logs -f <pod-name> -n zephyrguard`
 - Ensure Gemini API key is set correctly
 
 ### Database migration issues
@@ -296,13 +296,13 @@ poetry run alembic upgrade head
 
 ```bash
 # Check pod events
-kubectl describe pod <pod-name> -n investiq
+kubectl describe pod <pod-name> -n zephyrguard
 
 # Check resource limits
-kubectl top pods -n investiq
+kubectl top pods -n zephyrguard
 
 # Restart deployment
-kubectl rollout restart deployment/<deployment-name> -n investiq
+kubectl rollout restart deployment/<deployment-name> -n zephyrguard
 ```
 
 ## Development Tips
@@ -342,7 +342,7 @@ poetry run pytest --cov=. --cov-report=html
 minikube start
 
 # Load images into minikube
-minikube image load investiq-backend:latest
+minikube image load zephyrguard-backend:latest
 
 # Deploy to minikube
 kubectl apply -f infra/kubernetes/

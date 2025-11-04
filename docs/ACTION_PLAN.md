@@ -1,8 +1,8 @@
-# InvestIQ Action Plan
+# ZephyrGuard Action Plan
 
 ## Overview
 
-This action plan outlines the development roadmap for InvestIQ, a multi-agent banking system for the DevOps for GenAI Hackathon (Toronto 2025). The plan is organized by priority and dependencies to ensure efficient execution.
+This action plan outlines the development roadmap for ZephyrGuard, a multi-agent banking system for the DevOps for GenAI Hackathon (Toronto 2025). The plan is organized by priority and dependencies to ensure efficient execution.
 
 ## Current State Assessment
 

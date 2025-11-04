@@ -2,7 +2,7 @@
 
 ## System Overview
 
-InvestIQ is a multi-agent banking system that leverages AI to automate critical financial workflows. The architecture follows a microservices pattern where each agent operates independently and communicates through a message queue.
+ZephyrGuard is a multi-agent banking system that leverages AI to automate critical financial workflows. The architecture follows a microservices pattern where each agent operates independently and communicates through a message queue.
 
 ## High-Level Architecture
 

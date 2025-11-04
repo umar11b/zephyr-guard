@@ -11,7 +11,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Configuration
-CLUSTER_NAME="investiq-cluster"
+CLUSTER_NAME="zephyrguard-cluster"
 REGION="us-east-1"
 PROFILE="hackathon"
 NODE_TYPE="t3.small"
@@ -19,7 +19,7 @@ NODES=2
 MIN_NODES=1
 MAX_NODES=3
 
-echo -e "${GREEN}=== InvestIQ EKS Cluster Setup ===${NC}"
+echo -e "${GREEN}=== ZephyrGuard EKS Cluster Setup ===${NC}"
 echo -e "Cluster Name: ${CLUSTER_NAME}"
 echo -e "Region: ${REGION}"
 echo -e "AWS Profile: ${PROFILE}"
@@ -159,7 +159,7 @@ if [ $? -eq 0 ]; then
     echo "Next steps:"
     echo "  1. Deploy infrastructure: kubectl apply -f infra/kubernetes/"
     echo "  2. Create secrets: See SECURITY.md"
-    echo "  3. Verify: kubectl get pods -n investiq"
+    echo "  3. Verify: kubectl get pods -n zephyrguard"
 else
     echo -e "${RED}✗ Cluster creation failed${NC}"
     exit 1

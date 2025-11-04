@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: security-agent
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: security-agent
     component: agent
@@ -19,23 +19,23 @@ spec:
     spec:
       containers:
       - name: security-agent
-        image: <dockerhub-username>/investiq-security-agent:latest
+        image: <dockerhub-username>/zephyrguard-security-agent:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 8081
           name: metrics
         envFrom:
         - configMapRef:
-            name: investiq-config
+            name: zephyrguard-config
         - secretRef:
-            name: investiq-secrets
+            name: zephyrguard-secrets
         env:
         - name: AGENT_NAME
           value: "security_agent"
         - name: AGENT_QUEUE
           valueFrom:
             configMapKeyRef:
-              name: investiq-config
+              name: zephyrguard-config
               key: AGENT_SECURITY_QUEUE
         livenessProbe:
           httpGet:
@@ -65,7 +65,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: security-agent
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: security-agent
     component: agent

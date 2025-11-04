@@ -287,7 +287,7 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USERNAME=your-email@gmail.com
 SMTP_PASSWORD=your-app-password
-EMAIL_FROM=noreply@investiq.com
+EMAIL_FROM=noreply@zephyrguard.com
 
 # Database
 DATABASE_URL=postgresql://user:password@host:port/dbname

@@ -62,7 +62,7 @@ def verify_connection():
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("InvestIQ Database Initialization")
+    print("ZephyrGuard Database Initialization")
     print("=" * 60)
     print()
     

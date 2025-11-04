@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "InvestIQ System Health",
-    "tags": ["investiq", "system"],
+    "title": "ZephyrGuard System Health",
+    "tags": ["zephyrguard", "system"],
     "timezone": "browser",
     "schemaVersion": 27,
     "version": 0,

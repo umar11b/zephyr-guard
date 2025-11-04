@@ -9,7 +9,7 @@ load_dotenv()
 # Get DATABASE_URL from environment (same as main backend)
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://investiq:investiq123@localhost:5432/investiq_db"
+    "postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db"
 )
 
 # Create engine

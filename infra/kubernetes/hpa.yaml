@@ -2,7 +2,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: backend-hpa
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: backend
 spec:
@@ -48,7 +48,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: payment-agent-hpa
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: payment-agent
 spec:
@@ -80,7 +80,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: security-agent-hpa
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: security-agent
 spec:
@@ -112,7 +112,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: credit-agent-hpa
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: credit-agent
 spec:
@@ -144,7 +144,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: llm-service-hpa
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: llm-service
 spec:

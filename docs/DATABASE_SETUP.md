@@ -2,7 +2,7 @@
 
 ## Overview
 
-InvestIQ uses **PostgreSQL** as the production database (deployed in Kubernetes/EKS). The database is managed as a Kubernetes StatefulSet and accessed directly by the application services.
+ZephyrGuard uses **PostgreSQL** as the production database (deployed in Kubernetes/EKS). The database is managed as a Kubernetes StatefulSet and accessed directly by the application services.
 
 ## Database Architecture
 
@@ -48,7 +48,7 @@ Backend Pod → PostgreSQL Service (ClusterIP) → PostgreSQL Pod
 The PostgreSQL service is internal to the Kubernetes cluster and accessible via:
 
 ```
-postgresql://user:password@postgres.investiq.svc.cluster.local:5432/investiq_db
+postgresql://user:password@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 ```
 
 ## Database Setup Steps
@@ -105,7 +105,7 @@ poetry run python scripts/load_csv_data.py /path/to/your/transactions.csv
 docker-compose up -d postgres
 
 # 2. Set DATABASE_URL
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 
 # 3. Initialize tables
 cd backend
@@ -121,13 +121,13 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # 1. Ensure PostgreSQL is deployed
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 
 # 2. Port-forward PostgreSQL service
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # 3. Set DATABASE_URL (in another terminal)
-export DATABASE_URL=postgresql://investiq:changeme@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:changeme@localhost:5432/zephyrguard_db
 
 # 4. Initialize and load data
 cd backend
@@ -139,13 +139,13 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # 1. Copy CSV file to PostgreSQL pod
-kubectl cp data/transactions.csv investiq/postgres-0:/tmp/transactions.csv
+kubectl cp data/transactions.csv zephyrguard/postgres-0:/tmp/transactions.csv
 
 # 2. Copy scripts directory to pod
-kubectl cp backend/scripts investiq/postgres-0:/tmp/scripts -n investiq
+kubectl cp backend/scripts zephyrguard/postgres-0:/tmp/scripts -n zephyrguard
 
 # 3. Exec into pod and run
-kubectl exec -it postgres-0 -n investiq -- bash
+kubectl exec -it postgres-0 -n zephyrguard -- bash
 
 # Inside pod:
 cd /tmp/scripts
@@ -157,13 +157,13 @@ python3 load_csv_data.py /tmp/transactions.csv
 
 ```bash
 # Find backend pod
-kubectl get pods -n investiq | grep backend
+kubectl get pods -n zephyrguard | grep backend
 
 # Copy CSV to backend pod
-kubectl cp data/transactions.csv investiq/<backend-pod-name>:/tmp/transactions.csv
+kubectl cp data/transactions.csv zephyrguard/<backend-pod-name>:/tmp/transactions.csv
 
 # Exec into backend pod
-kubectl exec -it <backend-pod-name> -n investiq -- bash
+kubectl exec -it <backend-pod-name> -n zephyrguard -- bash
 
 # Inside pod:
 cd /app
@@ -189,10 +189,10 @@ postgresql://username:password@host:port/database_name
 
 ```bash
 # Local PostgreSQL
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 
 # Kubernetes PostgreSQL
-DATABASE_URL=postgresql://investiq:changeme@postgres.investiq.svc.cluster.local:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:changeme@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 
 # SQLite (development)
 DATABASE_URL=sqlite:///./app.db
@@ -232,8 +232,8 @@ psql $DATABASE_URL -c "SELECT version();"
 docker-compose ps postgres
 
 # Check PostgreSQL pod (Kubernetes)
-kubectl get pods -n investiq | grep postgres
-kubectl logs postgres-0 -n investiq
+kubectl get pods -n zephyrguard | grep postgres
+kubectl logs postgres-0 -n zephyrguard
 ```
 
 ### Table Creation Issues
@@ -243,7 +243,7 @@ kubectl logs postgres-0 -n investiq
 psql $DATABASE_URL -c "\dt"
 
 # List all tables
-psql $DATABASE_URL -c "\dt investiq.*"
+psql $DATABASE_URL -c "\dt zephyrguard.*"
 
 # Describe table structure
 psql $DATABASE_URL -c "\d transactions"

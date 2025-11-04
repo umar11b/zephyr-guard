@@ -25,7 +25,7 @@ Create a `.env` file in `backend/llm-service/`:
 
 ```bash
 # Database connection (same as main backend)
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 
 # Google Gemini API Key
 GOOGLE_API_KEY=your-google-api-key-here
@@ -33,14 +33,14 @@ GOOGLE_API_KEY=your-google-api-key-here
 
 **Note:** For EKS, use:
 ```
-DATABASE_URL=postgresql://investiq:investiq123@postgres.investiq.svc.cluster.local:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 ```
 
 ### 3. Start the Service
 
 ```bash
 cd backend/llm-service
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 export GOOGLE_API_KEY=your-api-key-here
 uvicorn main:app --port 8000 --reload
 ```
@@ -165,7 +165,7 @@ Verifies user's answer to a security question.
 docker-compose ps postgres
 
 # Test connection
-psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "SELECT 1"
+psql postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db -c "SELECT 1"
 ```
 
 ### No Transactions Found
@@ -175,7 +175,7 @@ The service requires at least one transaction in the `transactions` table from t
 ```bash
 # Add sample data
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/load_csv_data.py ../data/transactions.csv
 ```
 
@@ -207,7 +207,7 @@ pip install fastapi uvicorn sqlalchemy psycopg2-binary langchain-google-genai py
 ### EKS Deployment
 
 1. Use EKS database connection string
-2. Set `DATABASE_URL` to `postgres.investiq.svc.cluster.local:5432`
+2. Set `DATABASE_URL` to `postgres.zephyrguard.svc.cluster.local:5432`
 3. Deploy as Kubernetes service
 
 ## Integration with Main Backend

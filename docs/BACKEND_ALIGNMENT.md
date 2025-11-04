@@ -41,7 +41,7 @@
 **Issue**: `infra/kubernetes/backend-deployment.yaml` has placeholder:
 
 ```yaml
-image: <dockerhub-username>/investiq-backend:latest
+image: <dockerhub-username>/zephyrguard-backend:latest
 ```
 
 **Action Required**: Replace `<dockerhub-username>` with your actual Docker Hub username before deploying, OR:
@@ -92,12 +92,12 @@ After deployment, verify alignment:
 
 ```bash
 # 1. Check backend pod is using correct DATABASE_URL
-kubectl exec -n investiq <backend-pod> -- env | grep DATABASE_URL
+kubectl exec -n zephyrguard <backend-pod> -- env | grep DATABASE_URL
 
 # 2. Test health check endpoint
-kubectl port-forward -n investiq svc/backend 8000:8000
+kubectl port-forward -n zephyrguard svc/backend 8000:8000
 curl http://localhost:8000/api/healthcheck
 
 # 3. Verify database connection
-kubectl exec -n investiq <backend-pod> -- python -c "from backend.db.db import engine; engine.connect(); print('✅ Connected')"
+kubectl exec -n zephyrguard <backend-pod> -- python -c "from backend.db.db import engine; engine.connect(); print('✅ Connected')"
 ```

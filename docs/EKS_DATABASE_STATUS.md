@@ -2,9 +2,9 @@
 
 ## Current Status
 
-✅ **Namespace created**: `investiq`
-✅ **ConfigMap created**: `investiq-config`
-✅ **Secrets created**: `investiq-secrets`
+✅ **Namespace created**: `zephyrguard`
+✅ **ConfigMap created**: `zephyrguard-config`
+✅ **Secrets created**: `zephyrguard-secrets`
 ✅ **Redis deployed and running**: `redis-56d5d797df-7r9cr` (1/1 Ready)
 ⏳ **PostgreSQL deploying**: `postgres-0` (0/1 Ready, waiting for EBS CSI driver)
 
@@ -27,7 +27,7 @@ The driver should be ready in a few minutes. Check status:
 
 ```bash
 aws eks describe-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1 \
@@ -41,10 +41,10 @@ When status is `ACTIVE`, PostgreSQL should start automatically.
 
 ```bash
 # Check PostgreSQL pod status
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 
 # Check PVC status
-kubectl get pvc -n investiq
+kubectl get pvc -n zephyrguard
 
 # Check EBS CSI driver pods (once addon is active)
 kubectl get pods -n kube-system | grep ebs-csi
@@ -56,20 +56,20 @@ Once PostgreSQL is running (pod shows `1/1 Ready`):
 
 ```bash
 # Port-forward PostgreSQL
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # In another terminal:
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/init_database.py
 ```
 
 ## Connection Details
 
-**Database Name**: `investiq_db`
-**Username**: `investiq`
-**Password**: `investiq123` (from secrets)
-**Connection String** (in-cluster): `postgresql://investiq:investiq123@postgres.investiq.svc.cluster.local:5432/investiq_db`
+**Database Name**: `zephyrguard_db`
+**Username**: `zephyrguard`
+**Password**: `zephyrguard123` (from secrets)
+**Connection String** (in-cluster): `postgresql://zephyrguard:zephyrguard123@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db`
 
 ## Services Status
 
@@ -84,10 +84,10 @@ If PostgreSQL doesn't start after EBS CSI driver is ACTIVE:
 
 ```bash
 # Check pod events
-kubectl describe pod postgres-0 -n investiq
+kubectl describe pod postgres-0 -n zephyrguard
 
 # Check PVC events
-kubectl describe pvc postgres-storage-postgres-0 -n investiq
+kubectl describe pvc postgres-storage-postgres-0 -n zephyrguard
 
 # Check EBS CSI driver pods
 kubectl get pods -n kube-system | grep ebs-csi

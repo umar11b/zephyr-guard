@@ -1,8 +1,8 @@
-# Deploy InvestIQ to EKS - Step by Step Guide
+# Deploy ZephyrGuard to EKS - Step by Step Guide
 
 ## Prerequisites ✅
 
-- [x] EKS cluster is created (`investiq-cluster`)
+- [x] EKS cluster is created (`zephyrguard-cluster`)
 - [x] `kubectl` is configured (run `kubectl get nodes` to verify)
 - [ ] CSV transaction file is available
 
@@ -29,17 +29,17 @@ kubectl apply -f infra/kubernetes/configmap.yaml
 ```bash
 # IMPORTANT: Replace <secure-password> with a strong password
 # Make sure DATABASE_PASSWORD matches the password in DATABASE_URL!
-kubectl create secret generic investiq-secrets \
-  --from-literal=DATABASE_USER=investiq \
+kubectl create secret generic zephyrguard-secrets \
+  --from-literal=DATABASE_USER=zephyrguard \
   --from-literal=DATABASE_PASSWORD=<secure-password> \
-  --from-literal=DATABASE_URL=postgresql://investiq:<secure-password>@postgres.investiq.svc.cluster.local:5432/investiq_db \
+  --from-literal=DATABASE_URL=postgresql://zephyrguard:<secure-password>@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db \
   --from-literal=GEMINI_API_KEY=your-gemini-api-key \
   --from-literal=SMTP_HOST=smtp.gmail.com \
   --from-literal=SMTP_PORT=587 \
   --from-literal=SMTP_USERNAME=your-email@gmail.com \
   --from-literal=SMTP_PASSWORD=your-app-password \
-  --from-literal=EMAIL_FROM=noreply@investiq.com \
-  --namespace=investiq
+  --from-literal=EMAIL_FROM=noreply@zephyrguard.com \
+  --namespace=zephyrguard
 ```
 
 **Note**:
@@ -57,13 +57,13 @@ kubectl apply -f infra/kubernetes/postgres-deployment.yaml
 Wait for PostgreSQL to be ready:
 
 ```bash
-kubectl wait --for=condition=ready pod -l app=postgres -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=postgres -n zephyrguard --timeout=300s
 ```
 
 Verify:
 
 ```bash
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 ```
 
 ### 1.5 Deploy Redis
@@ -75,7 +75,7 @@ kubectl apply -f infra/kubernetes/redis-deployment.yaml
 Wait for Redis to be ready:
 
 ```bash
-kubectl wait --for=condition=ready pod -l app=redis -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=redis -n zephyrguard --timeout=300s
 ```
 
 ### 1.6 Deploy Backend Services
@@ -93,7 +93,7 @@ kubectl apply -f infra/kubernetes/credit-agent-deployment.yaml
 Verify all pods are running:
 
 ```bash
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 ```
 
 ## Step 2: Initialize Database
@@ -103,7 +103,7 @@ kubectl get pods -n investiq
 1. **Port-forward PostgreSQL** (in one terminal):
 
 ```bash
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 ```
 
 2. **In another terminal, set DATABASE_URL** (use the password from your secrets):
@@ -111,7 +111,7 @@ kubectl port-forward -n investiq svc/postgres 5432:5432
 ```bash
 cd backend
 # Use the same password you set in secrets
-export DATABASE_URL=postgresql://investiq:<your-secret-password>@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:<your-secret-password>@localhost:5432/zephyrguard_db
 ```
 
 3. **Initialize tables**:
@@ -132,10 +132,10 @@ Created tables: transactions, transaction_ledger
 
 ```bash
 # Find backend pod name
-BACKEND_POD=$(kubectl get pods -n investiq -l app=backend -o jsonpath='{.items[0].metadata.name}')
+BACKEND_POD=$(kubectl get pods -n zephyrguard -l app=backend -o jsonpath='{.items[0].metadata.name}')
 
 # Exec into pod
-kubectl exec -it $BACKEND_POD -n investiq -- bash
+kubectl exec -it $BACKEND_POD -n zephyrguard -- bash
 
 # Inside pod:
 cd /app
@@ -157,14 +157,14 @@ Place your CSV file somewhere accessible, for example:
 1. **Keep PostgreSQL port-forward running** (from Step 2):
 
 ```bash
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 ```
 
 2. **In another terminal** (use password from secrets):
 
 ```bash
 cd backend
-export DATABASE_URL=postgresql://investiq:<your-secret-password>@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:<your-secret-password>@localhost:5432/zephyrguard_db
 
 # Load your CSV file (replace with your actual CSV path)
 poetry run python scripts/load_csv_data.py /path/to/your/transactions.csv
@@ -190,10 +190,10 @@ amount,vendor,category,date,status
 
 ```bash
 # Copy CSV to backend pod
-kubectl cp /path/to/your/transactions.csv investiq/$BACKEND_POD:/tmp/transactions.csv
+kubectl cp /path/to/your/transactions.csv zephyrguard/$BACKEND_POD:/tmp/transactions.csv
 
 # Exec into pod and run script
-kubectl exec -it $BACKEND_POD -n investiq -- bash
+kubectl exec -it $BACKEND_POD -n zephyrguard -- bash
 cd /app
 python scripts/load_csv_data.py /tmp/transactions.csv
 exit
@@ -205,18 +205,18 @@ exit
 
 ```bash
 # Port-forward PostgreSQL
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # In another terminal, connect and verify
 export PGPASSWORD=changeme
-psql -h localhost -U investiq -d investiq_db -c "SELECT COUNT(*) FROM transactions;"
+psql -h localhost -U zephyrguard -d zephyrguard_db -c "SELECT COUNT(*) FROM transactions;"
 ```
 
 ### Check Backend API
 
 ```bash
 # Port-forward backend service
-kubectl port-forward -n investiq svc/backend 8000:8000
+kubectl port-forward -n zephyrguard svc/backend 8000:8000
 
 # Test API (in another terminal)
 curl http://localhost:8000/health
@@ -227,10 +227,10 @@ curl http://localhost:8000/api/transactions
 
 ```bash
 # Backend logs
-kubectl logs -f -n investiq -l app=backend
+kubectl logs -f -n zephyrguard -l app=backend
 
 # PostgreSQL logs
-kubectl logs -f postgres-0 -n investiq
+kubectl logs -f postgres-0 -n zephyrguard
 ```
 
 ## Quick Deploy Script
@@ -241,7 +241,7 @@ Create a file `infra/deploy-all.sh` to deploy everything at once:
 #!/bin/bash
 set -e
 
-echo "🚀 Deploying InvestIQ to EKS..."
+echo "🚀 Deploying ZephyrGuard to EKS..."
 
 # Deploy infrastructure
 kubectl apply -f infra/kubernetes/namespace.yaml
@@ -252,10 +252,10 @@ kubectl apply -f infra/kubernetes/backend-deployment.yaml
 
 # Wait for services
 echo "⏳ Waiting for PostgreSQL..."
-kubectl wait --for=condition=ready pod -l app=postgres -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=postgres -n zephyrguard --timeout=300s
 
 echo "⏳ Waiting for Redis..."
-kubectl wait --for=condition=ready pod -l app=redis -n investiq --timeout=300s
+kubectl wait --for=condition=ready pod -l app=redis -n zephyrguard --timeout=300s
 
 echo "✅ Deployment complete!"
 echo ""
@@ -271,26 +271,26 @@ echo "  3. Load CSV: poetry run python scripts/load_csv_data.py <csv-file>"
 
 ```bash
 # Check pod status
-kubectl describe pod postgres-0 -n investiq
+kubectl describe pod postgres-0 -n zephyrguard
 
 # Check logs
-kubectl logs postgres-0 -n investiq
+kubectl logs postgres-0 -n zephyrguard
 
 # Check persistent volume
-kubectl get pvc -n investiq
+kubectl get pvc -n zephyrguard
 ```
 
 ### Database Connection Failed
 
 ```bash
 # Verify secrets exist
-kubectl get secret investiq-secrets -n investiq
+kubectl get secret zephyrguard-secrets -n zephyrguard
 
 # Check DATABASE_URL in ConfigMap
-kubectl get configmap investiq-config -n investiq -o yaml
+kubectl get configmap zephyrguard-config -n zephyrguard -o yaml
 
 # Test connection via port-forward
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 ```
 
 ### CSV Loading Issues

@@ -11,8 +11,8 @@ on:
 
 env:
     AWS_REGION: us-east-1
-    ECR_REPOSITORY: investiq
-    EKS_CLUSTER_NAME: investiq-cluster
+    ECR_REPOSITORY: zephyrguard
+    EKS_CLUSTER_NAME: zephyrguard-cluster
 
 jobs:
     test:
@@ -88,7 +88,7 @@ jobs:
               id: meta
               uses: docker/metadata-action@v5
               with:
-                  images: ${{ secrets.DOCKER_HUB_USERNAME }}/investiq-${{ matrix.service.name }}
+                  images: ${{ secrets.DOCKER_HUB_USERNAME }}/zephyrguard-${{ matrix.service.name }}
                   tags: |
                       type=ref,event=branch
                       type=sha,prefix={{branch}}-
@@ -159,11 +159,11 @@ jobs:
 
             - name: Verify deployment
               run: |
-                  kubectl rollout status deployment/backend -n investiq --timeout=5m
-                  kubectl rollout status deployment/llm-service -n investiq --timeout=5m
-                  kubectl rollout status deployment/payment-agent -n investiq --timeout=5m
-                  kubectl rollout status deployment/security-agent -n investiq --timeout=5m
-                  kubectl rollout status deployment/credit-agent -n investiq --timeout=5m
+                  kubectl rollout status deployment/backend -n zephyrguard --timeout=5m
+                  kubectl rollout status deployment/llm-service -n zephyrguard --timeout=5m
+                  kubectl rollout status deployment/payment-agent -n zephyrguard --timeout=5m
+                  kubectl rollout status deployment/security-agent -n zephyrguard --timeout=5m
+                  kubectl rollout status deployment/credit-agent -n zephyrguard --timeout=5m
 
             - name: Health check
               run: |
@@ -171,13 +171,13 @@ jobs:
                   sleep 30
 
                   # Get backend service endpoint
-                  BACKEND_ENDPOINT=$(kubectl get svc backend -n investiq -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+                  BACKEND_ENDPOINT=$(kubectl get svc backend -n zephyrguard -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
 
                   if [ -n "$BACKEND_ENDPOINT" ]; then
                     curl -f http://$BACKEND_ENDPOINT:8000/api/healthcheck || exit 1
                   else
                     echo "Backend service endpoint not available yet"
-                    kubectl port-forward -n investiq svc/backend 8000:8000 &
+                    kubectl port-forward -n zephyrguard svc/backend 8000:8000 &
                     sleep 5
                     curl -f http://localhost:8000/api/healthcheck || exit 1
                   fi

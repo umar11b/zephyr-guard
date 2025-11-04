@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "InvestIQ Business Metrics",
-    "tags": ["investiq", "business", "metrics"],
+    "title": "ZephyrGuard Business Metrics",
+    "tags": ["zephyrguard", "business", "metrics"],
     "timezone": "browser",
     "schemaVersion": 27,
     "version": 0,

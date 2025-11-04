@@ -69,7 +69,7 @@ data:
       scrape_timeout: 10s
       evaluation_interval: 15s
       external_labels:
-        cluster: 'investiq-cluster'
+        cluster: 'zephyrguard-cluster'
         environment: 'production'
 
     scrape_configs:
@@ -82,7 +82,7 @@ data:
           - role: pod
             namespaces:
               names:
-                - investiq
+                - zephyrguard
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep
@@ -100,7 +100,7 @@ data:
           - role: pod
             namespaces:
               names:
-                - investiq
+                - zephyrguard
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep
@@ -115,7 +115,7 @@ data:
           - role: pod
             namespaces:
               names:
-                - investiq
+                - zephyrguard
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep
@@ -130,7 +130,7 @@ data:
           - role: pod
             namespaces:
               names:
-                - investiq
+                - zephyrguard
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep
@@ -145,7 +145,7 @@ data:
           - role: pod
             namespaces:
               names:
-                - investiq
+                - zephyrguard
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep

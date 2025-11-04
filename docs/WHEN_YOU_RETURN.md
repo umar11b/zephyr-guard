@@ -5,7 +5,7 @@
 **Everything is in a stable state - you can safely leave:**
 
 1. ✅ **EKS Cluster**: Running and stable
-2. ✅ **Namespace**: Created (`investiq`)
+2. ✅ **Namespace**: Created (`zephyrguard`)
 3. ✅ **ConfigMap**: Created and configured
 4. ✅ **Secrets**: Created with database credentials
 5. ✅ **Redis**: Running and ready (1/1)
@@ -20,12 +20,12 @@
 
 ```bash
 # Check if PostgreSQL is ready
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 
 # If postgres-0 shows "1/1 Ready" - you're good to go!
 # If it's still Pending, check EBS CSI driver:
 aws eks describe-addon \
-  --cluster-name investiq-cluster \
+  --cluster-name zephyrguard-cluster \
   --addon-name aws-ebs-csi-driver \
   --profile hackathon \
   --region us-east-1 \
@@ -39,11 +39,11 @@ Once PostgreSQL shows `1/1 Ready`:
 
 ```bash
 # Port-forward PostgreSQL
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # In another terminal:
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/init_database.py
 ```
 
@@ -59,13 +59,13 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # Overall status
-kubectl get pods,pvc,svc -n investiq
+kubectl get pods,pvc,svc -n zephyrguard
 
 # PostgreSQL details
-kubectl describe pod postgres-0 -n investiq
+kubectl describe pod postgres-0 -n zephyrguard
 
 # Check if database is accessible
-kubectl exec -it postgres-0 -n investiq -- psql -U investiq -d investiq_db -c "SELECT version();"
+kubectl exec -it postgres-0 -n zephyrguard -- psql -U zephyrguard -d zephyrguard_db -c "SELECT version();"
 ```
 
 ## 💰 Cost Note
@@ -85,7 +85,7 @@ If PostgreSQL still isn't ready when you return:
 1. **Check EBS CSI driver**:
    ```bash
    aws eks describe-addon \
-     --cluster-name investiq-cluster \
+     --cluster-name zephyrguard-cluster \
      --addon-name aws-ebs-csi-driver \
      --profile hackathon \
      --region us-east-1
@@ -93,8 +93,8 @@ If PostgreSQL still isn't ready when you return:
 
 2. **Check pod events**:
    ```bash
-   kubectl describe pod postgres-0 -n investiq
-   kubectl describe pvc postgres-storage-postgres-0 -n investiq
+   kubectl describe pod postgres-0 -n zephyrguard
+   kubectl describe pvc postgres-storage-postgres-0 -n zephyrguard
    ```
 
 3. **See detailed status**: `EKS_DATABASE_STATUS.md`
@@ -108,7 +108,7 @@ If PostgreSQL still isn't ready when you return:
 
 ## 📝 Next Steps After Return
 
-1. Wait for PostgreSQL to be ready (check with `kubectl get pods -n investiq`)
+1. Wait for PostgreSQL to be ready (check with `kubectl get pods -n zephyrguard`)
 2. Initialize database tables
 3. Load CSV data (if you have it)
 4. Deploy backend (when ready)

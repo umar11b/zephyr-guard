@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This guide covers deploying InvestIQ to AWS EKS (Elastic Kubernetes Service) using GitHub Actions for CI/CD.
+This guide covers deploying ZephyrGuard to AWS EKS (Elastic Kubernetes Service) using GitHub Actions for CI/CD.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ This guide covers deploying InvestIQ to AWS EKS (Elastic Kubernetes Service) usi
 ### 1. Set AWS Profile
 
 ```bash
-# For InvestIQ project, hackathon profile is automatically set
+# For ZephyrGuard project, hackathon profile is automatically set
 # Check current profile
 echo $AWS_PROFILE
 
@@ -35,7 +35,7 @@ export AWS_REGION=us-east-1
 ```bash
 # Create EKS cluster with 2 nodes
 eksctl create cluster \
-  --name investiq-cluster \
+  --name zephyrguard-cluster \
   --region us-east-1 \
   --nodegroup-name standard-workers \
   --node-type t3.small \
@@ -45,7 +45,7 @@ eksctl create cluster \
   --managed
 
 # Update kubeconfig
-aws eks update-kubeconfig --name investiq-cluster --region us-east-1
+aws eks update-kubeconfig --name zephyrguard-cluster --region us-east-1
 ```
 
 ### Option 2: Using Terraform
@@ -66,8 +66,8 @@ terraform apply
 docker login
 
 # Tag and push images
-docker tag investiq-backend:latest <dockerhub-username>/investiq-backend:latest
-docker push <dockerhub-username>/investiq-backend:latest
+docker tag zephyrguard-backend:latest <dockerhub-username>/zephyrguard-backend:latest
+docker push <dockerhub-username>/zephyrguard-backend:latest
 ```
 
 ## Kubernetes Secrets
@@ -75,22 +75,22 @@ docker push <dockerhub-username>/investiq-backend:latest
 ### Create Secrets Manually
 
 ```bash
-kubectl create namespace investiq
+kubectl create namespace zephyrguard
 
 # Create secrets for API keys
-kubectl create secret generic investiq-secrets \
+kubectl create secret generic zephyrguard-secrets \
   --from-literal=gemini-api-key=$GEMINI_API_KEY \
   --from-literal=smtp-host=$SMTP_HOST \
   --from-literal=smtp-port=$SMTP_PORT \
   --from-literal=smtp-username=$SMTP_USERNAME \
   --from-literal=smtp-password=$SMTP_PASSWORD \
   --from-literal=email-from=$EMAIL_FROM \
-  --namespace=investiq
+  --namespace=zephyrguard
 
 # Create database credentials
-kubectl create secret generic investiq-db \
+kubectl create secret generic zephyrguard-db \
   --from-literal=database-url=$DATABASE_URL \
-  --namespace=investiq
+  --namespace=zephyrguard
 ```
 
 ### Using AWS Secrets Manager (Recommended)
@@ -98,7 +98,7 @@ kubectl create secret generic investiq-db \
 ```bash
 # Store secrets in AWS Secrets Manager
 aws secretsmanager create-secret \
-  --name investiq/secrets \
+  --name zephyrguard/secrets \
   --secret-string file://secrets.json
 
 # Reference in Kubernetes via External Secrets Operator
@@ -182,39 +182,39 @@ The GitHub Actions pipeline automatically deploys when code is pushed to `main` 
 
 ```bash
 # Check all pods
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 
 # Check services
-kubectl get services -n investiq
+kubectl get services -n zephyrguard
 
 # Check ingress
-kubectl get ingress -n investiq
+kubectl get ingress -n zephyrguard
 ```
 
 ### Check Logs
 
 ```bash
 # Backend logs
-kubectl logs -f deployment/backend -n investiq
+kubectl logs -f deployment/backend -n zephyrguard
 
 # Payment agent logs
-kubectl logs -f deployment/payment-agent -n investiq
+kubectl logs -f deployment/payment-agent -n zephyrguard
 
 # Security agent logs
-kubectl logs -f deployment/security-agent -n investiq
+kubectl logs -f deployment/security-agent -n zephyrguard
 
 # Credit agent logs
-kubectl logs -f deployment/credit-agent -n investiq
+kubectl logs -f deployment/credit-agent -n zephyrguard
 ```
 
 ### Test Endpoints
 
 ```bash
 # Health check
-curl https://api.investiq.example.com/healthcheck
+curl https://api.zephyrguard.example.com/healthcheck
 
 # API documentation
-curl https://api.investiq.example.com/docs
+curl https://api.zephyrguard.example.com/docs
 ```
 
 ## Scaling
@@ -223,10 +223,10 @@ curl https://api.investiq.example.com/docs
 
 ```bash
 # Scale backend
-kubectl scale deployment backend --replicas=3 -n investiq
+kubectl scale deployment backend --replicas=3 -n zephyrguard
 
 # Scale payment agent
-kubectl scale deployment payment-agent --replicas=2 -n investiq
+kubectl scale deployment payment-agent --replicas=2 -n zephyrguard
 ```
 
 ### Auto Scaling (HPA)
@@ -236,7 +236,7 @@ kubectl scale deployment payment-agent --replicas=2 -n investiq
 kubectl apply -f infra/kubernetes/hpa.yaml
 
 # Check HPA status
-kubectl get hpa -n investiq
+kubectl get hpa -n zephyrguard
 ```
 
 ## Rollback
@@ -245,13 +245,13 @@ kubectl get hpa -n investiq
 
 ```bash
 # Check rollout history
-kubectl rollout history deployment/backend -n investiq
+kubectl rollout history deployment/backend -n zephyrguard
 
 # Rollback to previous version
-kubectl rollout undo deployment/backend -n investiq
+kubectl rollout undo deployment/backend -n zephyrguard
 
 # Rollback to specific revision
-kubectl rollout undo deployment/backend --to-revision=2 -n investiq
+kubectl rollout undo deployment/backend --to-revision=2 -n zephyrguard
 ```
 
 ## Monitoring Deployment
@@ -270,7 +270,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:3000
 
 ```bash
 # Top pods
-kubectl top pods -n investiq
+kubectl top pods -n zephyrguard
 
 # Top nodes
 kubectl top nodes
@@ -282,20 +282,20 @@ kubectl top nodes
 
 ```bash
 # Describe pod for events
-kubectl describe pod <pod-name> -n investiq
+kubectl describe pod <pod-name> -n zephyrguard
 
 # Check pod logs
-kubectl logs <pod-name> -n investiq
+kubectl logs <pod-name> -n zephyrguard
 
 # Check previous container logs
-kubectl logs <pod-name> -n investiq --previous
+kubectl logs <pod-name> -n zephyrguard --previous
 ```
 
 ### Image Pull Errors
 
 ```bash
 # Check image pull secrets
-kubectl get secrets -n investiq
+kubectl get secrets -n zephyrguard
 
 # Verify Docker Hub credentials
 docker login
@@ -315,7 +315,7 @@ kubectl run -it --rm debug --image=postgres:15 --restart=Never -- \
 
 ```bash
 # Delete all resources in namespace
-kubectl delete namespace investiq
+kubectl delete namespace zephyrguard
 
 # Or delete individually
 kubectl delete -f infra/kubernetes/
@@ -325,7 +325,7 @@ kubectl delete -f infra/kubernetes/
 
 ```bash
 # Using eksctl
-eksctl delete cluster --name investiq-cluster --region us-east-1
+eksctl delete cluster --name zephyrguard-cluster --region us-east-1
 
 # Or using Terraform
 cd infra/terraform

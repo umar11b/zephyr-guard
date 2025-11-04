@@ -1,6 +1,6 @@
-# InvestIQ DevOps Infrastructure
+# ZephyrGuard DevOps Infrastructure
 
-This directory contains all DevOps/MLOps/SRE infrastructure configurations for the InvestIQ project.
+This directory contains all DevOps/MLOps/SRE infrastructure configurations for the ZephyrGuard project.
 
 ## Directory Structure
 
@@ -80,17 +80,17 @@ docker-compose down
 
 2. **Create secrets:**
    ```bash
-   kubectl create secret generic investiq-secrets \
-     --from-literal=DATABASE_USER=investiq \
+   kubectl create secret generic zephyrguard-secrets \
+     --from-literal=DATABASE_USER=zephyrguard \
      --from-literal=DATABASE_PASSWORD=<secure-password> \
-     --from-literal=DATABASE_URL=postgresql://investiq:<secure-password>@postgres.investiq.svc.cluster.local:5432/investiq_db \
+     --from-literal=DATABASE_URL=postgresql://zephyrguard:<secure-password>@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db \
      --from-literal=GEMINI_API_KEY=<your-key> \
      --from-literal=SMTP_HOST=smtp.gmail.com \
      --from-literal=SMTP_PORT=587 \
      --from-literal=SMTP_USERNAME=<your-email> \
      --from-literal=SMTP_PASSWORD=<app-password> \
-     --from-literal=EMAIL_FROM=noreply@investiq.com \
-     --namespace=investiq
+     --from-literal=EMAIL_FROM=noreply@zephyrguard.com \
+     --namespace=zephyrguard
    ```
 
 3. **Deploy infrastructure:**

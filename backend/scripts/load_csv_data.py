@@ -188,7 +188,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     
     print("=" * 60)
-    print("InvestIQ CSV Data Loader")
+    print("ZephyrGuard CSV Data Loader")
     print("=" * 60)
     print()
     

@@ -116,9 +116,9 @@ data:
   dashboard-provider.yaml: |
     apiVersion: 1
     providers:
-      - name: 'InvestIQ Dashboards'
+      - name: 'ZephyrGuard Dashboards'
         orgId: 1
-        folder: 'InvestIQ'
+        folder: 'ZephyrGuard'
         type: file
         disableDeletion: false
         updateIntervalSeconds: 30

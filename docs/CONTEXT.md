@@ -4,7 +4,7 @@
 
 ## 🎯 Project Overview
 
-**Name**: InvestIQ - AI-Powered Autonomous Banking Assistant
+**Name**: ZephyrGuard - AI-Powered Autonomous Banking Assistant
 
 **Hackathon Track**: Track 3 — Agent Deployment at Scale (DevOps for GenAI Hackathon, Toronto 2025)
 
@@ -100,7 +100,7 @@ Notifications (Email & In-App)
 ## 🧰 Suggested Folder Layout
 
 ```
-investIQ/
+zephyrguard/
 ├── agents/
 │   ├── payment_agent/
 │   ├── security_agent/

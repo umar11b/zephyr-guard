@@ -1,4 +1,4 @@
-# InvestIQ Hackathon Reflection
+# ZephyrGuard Hackathon Reflection
 
 ## Executive Summary
 

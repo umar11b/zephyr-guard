@@ -55,7 +55,7 @@ Once you place your CSV file here, load it using:
 
 ```bash
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/load_csv_data.py ../data/transactions.csv
 ```
 
@@ -63,11 +63,11 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # Port-forward PostgreSQL
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # In another terminal:
 cd backend
-export DATABASE_URL=postgresql://investiq:changeme@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:changeme@localhost:5432/zephyrguard_db
 poetry run python scripts/load_csv_data.py ../data/transactions.csv
 ```
 

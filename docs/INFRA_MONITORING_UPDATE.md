@@ -40,7 +40,7 @@ Updated all infrastructure and monitoring configurations to align with the curre
 - ✅ Added LLM service scraping job
   - Job: `llm-service`
   - Port: 8000
-  - Namespace: `investiq`
+  - Namespace: `zephyrguard`
 - ✅ Added PostgreSQL scraping job (ready for postgres_exporter)
 - ✅ Updated existing scrape configs for consistency
 
@@ -111,17 +111,17 @@ Updated all infrastructure and monitoring configurations to align with the curre
 1. **Create secrets** (if not already done):
 
    ```bash
-   kubectl create secret generic investiq-secrets \
-     --from-literal=DATABASE_USER=investiq \
+   kubectl create secret generic zephyrguard-secrets \
+     --from-literal=DATABASE_USER=zephyrguard \
      --from-literal=DATABASE_PASSWORD=<secure-password> \
-     --from-literal=DATABASE_URL=postgresql://investiq:<secure-password>@postgres.investiq.svc.cluster.local:5432/investiq_db \
+     --from-literal=DATABASE_URL=postgresql://zephyrguard:<secure-password>@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db \
      --from-literal=GEMINI_API_KEY=<your-key> \
      --from-literal=SMTP_HOST=smtp.gmail.com \
      --from-literal=SMTP_PORT=587 \
      --from-literal=SMTP_USERNAME=<your-email> \
      --from-literal=SMTP_PASSWORD=<app-password> \
-     --from-literal=EMAIL_FROM=noreply@investiq.com \
-     --namespace=investiq
+     --from-literal=EMAIL_FROM=noreply@zephyrguard.com \
+     --namespace=zephyrguard
    ```
 
 2. **Deploy infrastructure**:
@@ -166,7 +166,7 @@ Updated all infrastructure and monitoring configurations to align with the curre
 ### Check Pod Status:
 
 ```bash
-kubectl get pods -n investiq
+kubectl get pods -n zephyrguard
 ```
 
 Expected services:
@@ -182,14 +182,14 @@ Expected services:
 ### Check Services:
 
 ```bash
-kubectl get svc -n investiq
+kubectl get svc -n zephyrguard
 ```
 
 ### Test LLM Service:
 
 ```bash
 # Port forward
-kubectl port-forward -n investiq svc/llm-service 8000:8000
+kubectl port-forward -n zephyrguard svc/llm-service 8000:8000
 
 # Test endpoint
 curl -X POST http://localhost:8000/generate-security-question \
@@ -236,7 +236,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:3000
 1. **Build and push LLM service Docker image**:
 
    ```bash
-   docker build -f infra/docker/llm-service.Dockerfile -t investiq-llm-service:latest .
+   docker build -f infra/docker/llm-service.Dockerfile -t zephyrguard-llm-service:latest .
    # Push to ECR or Docker Hub
    ```
 

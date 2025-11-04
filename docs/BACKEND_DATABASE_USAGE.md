@@ -27,7 +27,7 @@ cd backend
 cp .env.example .env
 
 # 3. Edit .env - use local database
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 REDIS_URL=redis://localhost:6379/0
 
 # 4. Initialize local database
@@ -39,7 +39,7 @@ poetry run uvicorn app:app --reload --port 8000
 
 **Connection String:**
 ```
-postgresql://investiq:investiq123@localhost:5432/investiq_db
+postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 ```
 
 **Benefits:**
@@ -60,11 +60,11 @@ postgresql://investiq:investiq123@localhost:5432/investiq_db
 
 ```bash
 # 1. Port-forward EKS PostgreSQL (in one terminal)
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # 2. In another terminal, update .env
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 
 # 3. Run backend (it will connect to EKS via port-forward)
 poetry run uvicorn app:app --reload --port 8000
@@ -72,7 +72,7 @@ poetry run uvicorn app:app --reload --port 8000
 
 **Connection String:**
 ```
-postgresql://investiq:investiq123@localhost:5432/investiq_db
+postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 ```
 *(Same as local, but kubectl port-forward routes it to EKS)*
 
@@ -95,7 +95,7 @@ postgresql://investiq:investiq123@localhost:5432/investiq_db
 
 **In-Cluster Connection String:**
 ```
-postgresql://investiq:investiq123@postgres.investiq.svc.cluster.local:5432/investiq_db
+postgresql://zephyrguard:zephyrguard123@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 ```
 
 **How it's configured:**
@@ -110,7 +110,7 @@ postgresql://investiq:investiq123@postgres.investiq.svc.cluster.local:5432/inves
 kubectl apply -f infra/kubernetes/backend-deployment.yaml
 
 # Backend will automatically connect to PostgreSQL
-kubectl get pods -n investiq | grep backend
+kubectl get pods -n zephyrguard | grep backend
 ```
 
 **Benefits:**
@@ -124,27 +124,27 @@ kubectl get pods -n investiq | grep backend
 
 ### Local Development
 ```
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 ```
 
 ### EKS (via port-forward)
 ```
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 # (kubectl port-forward routes to EKS)
 ```
 
 ### EKS (in-cluster, production)
 ```
-DATABASE_URL=postgresql://investiq:investiq123@postgres.investiq.svc.cluster.local:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 ```
 
 ---
 
 ## Database Credentials
 
-**Username:** `investiq`  
-**Password:** `investiq123` (matches docker-compose)  
-**Database:** `investiq_db`
+**Username:** `zephyrguard`  
+**Password:** `zephyrguard123` (matches docker-compose)  
+**Database:** `zephyrguard_db`
 
 **⚠️ Note:** These are the same credentials for local and EKS (for consistency). In production, you should use stronger passwords.
 
@@ -156,31 +156,31 @@ DATABASE_URL=postgresql://investiq:investiq123@postgres.investiq.svc.cluster.loc
 
 **Local:**
 ```bash
-psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "SELECT version();"
+psql postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db -c "SELECT version();"
 ```
 
 **EKS (via port-forward):**
 ```bash
 # Start port-forward first
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # Then connect
-psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "SELECT version();"
+psql postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db -c "SELECT version();"
 ```
 
 **EKS (direct from pod):**
 ```bash
-kubectl exec -it postgres-0 -n investiq -- psql -U investiq -d investiq_db -c "SELECT version();"
+kubectl exec -it postgres-0 -n zephyrguard -- psql -U zephyrguard -d zephyrguard_db -c "SELECT version();"
 ```
 
 ### View Tables
 
 ```bash
 # Local
-psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "\dt"
+psql postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db -c "\dt"
 
 # EKS (via port-forward)
-psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "\dt"
+psql postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db -c "\dt"
 ```
 
 ### Load CSV Data
@@ -188,18 +188,18 @@ psql postgresql://investiq:investiq123@localhost:5432/investiq_db -c "\dt"
 **Local:**
 ```bash
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/load_csv_data.py ../data/transactions.csv
 ```
 
 **EKS (via port-forward):**
 ```bash
 # Terminal 1: Port-forward
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # Terminal 2: Load data
 cd backend
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 poetry run python scripts/load_csv_data.py ../data/transactions.csv
 ```
 
@@ -246,10 +246,10 @@ docker-compose restart postgres
 pgrep -f "kubectl port-forward.*postgres"
 
 # Check PostgreSQL pod
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 
 # Check PostgreSQL logs
-kubectl logs postgres-0 -n investiq
+kubectl logs postgres-0 -n zephyrguard
 ```
 
 ### Connection String Not Working?

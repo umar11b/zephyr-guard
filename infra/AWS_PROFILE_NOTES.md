@@ -52,10 +52,10 @@ Always specify the profile:
 aws eks list-clusters --profile hackathon --region us-east-1
 
 # Update kubeconfig
-aws eks update-kubeconfig --name investiq-cluster --region us-east-1 --profile hackathon
+aws eks update-kubeconfig --name zephyrguard-cluster --region us-east-1 --profile hackathon
 
 # Describe cluster
-aws eks describe-cluster --name investiq-cluster --region us-east-1 --profile hackathon
+aws eks describe-cluster --name zephyrguard-cluster --region us-east-1 --profile hackathon
 ```
 
 ### Kubernetes Operations
@@ -66,7 +66,7 @@ kubectl uses the kubeconfig which should be configured for the hackathon account
 # Verify cluster context
 kubectl config current-context
 
-# Should show: arn:aws:eks:us-east-1:<hackathon-account-id>:cluster/investiq-cluster
+# Should show: arn:aws:eks:us-east-1:<hackathon-account-id>:cluster/zephyrguard-cluster
 ```
 
 ## CI/CD Pipeline
@@ -119,7 +119,7 @@ aws configure --profile hackathon
 - **Profile Name**: hackathon
 - **Region**: us-east-1
 - **Budget**: $100 AWS credit (hackathon budget)
-- **Cluster Name**: investiq-cluster
+- **Cluster Name**: zephyrguard-cluster
 
 ## Safety Checks
 

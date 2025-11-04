@@ -18,7 +18,7 @@ AWS_REGION=us-east-1
 
 # Create ECR repository
 aws ecr create-repository \
-  --repository-name investiq-backend \
+  --repository-name zephyrguard-backend \
   --region $AWS_REGION \
   --profile hackathon
 ```
@@ -30,25 +30,25 @@ aws ecr get-login-password --region $AWS_REGION --profile hackathon | \
   docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
 # Build image
-docker build -t investiq-backend:latest -f infra/docker/backend.Dockerfile .
+docker build -t zephyrguard-backend:latest -f infra/docker/backend.Dockerfile .
 
 # Tag for ECR
-docker tag investiq-backend:latest \
-  $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/investiq-backend:latest
+docker tag zephyrguard-backend:latest \
+  $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/zephyrguard-backend:latest
 
 # Push to ECR
-docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/investiq-backend:latest
+docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/zephyrguard-backend:latest
 ```
 
 3. **Update Deployment:**
 ```bash
 # Update backend-deployment.yaml line 28:
-image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/investiq-backend:latest
+image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/zephyrguard-backend:latest
 ```
 
 Example:
 ```yaml
-image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/investiq-backend:latest
+image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/zephyrguard-backend:latest
 ```
 
 ## Option 2: Docker Hub
@@ -63,16 +63,16 @@ image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/investiq-backend:latest
 docker login
 
 # Build image
-docker build -t <your-dockerhub-username>/investiq-backend:latest -f infra/docker/backend.Dockerfile .
+docker build -t <your-dockerhub-username>/zephyrguard-backend:latest -f infra/docker/backend.Dockerfile .
 
 # Push to Docker Hub
-docker push <your-dockerhub-username>/investiq-backend:latest
+docker push <your-dockerhub-username>/zephyrguard-backend:latest
 ```
 
 2. **Update Deployment:**
 ```bash
 # Update backend-deployment.yaml line 28:
-image: <your-dockerhub-username>/investiq-backend:latest
+image: <your-dockerhub-username>/zephyrguard-backend:latest
 ```
 
 ## Option 3: Local Testing (Current Default)
@@ -83,16 +83,16 @@ image: <your-dockerhub-username>/investiq-backend:latest
 
 1. **Build Image Locally:**
 ```bash
-docker build -t investiq-backend:latest -f infra/docker/backend.Dockerfile .
+docker build -t zephyrguard-backend:latest -f infra/docker/backend.Dockerfile .
 ```
 
 2. **Load into Kind/minikube:**
 ```bash
 # For Kind
-kind load docker-image investiq-backend:latest
+kind load docker-image zephyrguard-backend:latest
 
 # For minikube
-minikube image load investiq-backend:latest
+minikube image load zephyrguard-backend:latest
 ```
 
 3. **For EKS: Use ImagePullPolicy: Never (not recommended for production)**
@@ -102,7 +102,7 @@ minikube image load investiq-backend:latest
 The deployment file (`infra/kubernetes/backend-deployment.yaml`) is currently set to:
 
 ```yaml
-image: investiq-backend:latest
+image: zephyrguard-backend:latest
 imagePullPolicy: IfNotPresent
 ```
 
@@ -121,8 +121,8 @@ set -e
 
 AWS_REGION=us-east-1
 AWS_PROFILE=hackathon
-IMAGE_NAME=investiq-backend
-ECR_REPO=investiq-backend
+IMAGE_NAME=zephyrguard-backend
+ECR_REPO=zephyrguard-backend
 
 # Get AWS account ID
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --profile $AWS_PROFILE --query Account --output text)

@@ -70,7 +70,7 @@ code .env
 
 **Minimum required for local development:**
 ```bash
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 REDIS_URL=redis://localhost:6379/0
 ```
 
@@ -89,12 +89,12 @@ EMAIL_FROM=your-email@gmail.com
 
 **Local Development (Docker Compose):**
 ```
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 ```
 
 **Kubernetes/EKS (when port-forwarding):**
 ```
-DATABASE_URL=postgresql://investiq:<your-secret-password>@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:<your-secret-password>@localhost:5432/zephyrguard_db
 ```
 
 **Local SQLite (development only):**
@@ -111,7 +111,7 @@ REDIS_URL=redis://localhost:6379/0
 
 **Kubernetes:**
 ```
-REDIS_URL=redis://redis.investiq.svc.cluster.local:6379/0
+REDIS_URL=redis://redis.zephyrguard.svc.cluster.local:6379/0
 ```
 
 ### Email Configuration (Gmail)
@@ -149,7 +149,7 @@ For Kubernetes deployment, use **Kubernetes Secrets**, not `.env` files:
 
 ```bash
 # Create secrets instead
-kubectl create secret generic investiq-secrets \
+kubectl create secret generic zephyrguard-secrets \
   --from-literal=DATABASE_URL=postgresql://... \
   --from-literal=GEMINI_API_KEY=... \
   # ... etc

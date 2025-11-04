@@ -76,17 +76,17 @@ Or update the placeholder in `monitoring/grafana-deployment.yaml` before applyin
 ### 2. Create Application Secrets
 
 ```bash
-# Create investiq secrets
-kubectl create secret generic investiq-secrets \
+# Create zephyrguard secrets
+kubectl create secret generic zephyrguard-secrets \
   --from-literal=gemini-api-key=<your-actual-key> \
   --from-literal=smtp-host=<smtp-host> \
   --from-literal=smtp-port=587 \
   --from-literal=smtp-username=<smtp-user> \
   --from-literal=smtp-password=<smtp-password> \
-  --from-literal=email-from=noreply@investiq.com \
-  --from-literal=database-user=investiq \
+  --from-literal=email-from=noreply@zephyrguard.com \
+  --from-literal=database-user=zephyrguard \
   --from-literal=database-password=<strong-db-password> \
-  --namespace=investiq
+  --namespace=zephyrguard
 ```
 
 ### 3. Update Docker Hub Username

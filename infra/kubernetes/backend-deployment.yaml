@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: backend
     component: api
@@ -21,32 +21,32 @@ spec:
         - name: backend
           # For AWS ECR (recommended for EKS):
           # Replace <AWS_ACCOUNT_ID> and <AWS_REGION> with your actual values
-          # image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/investiq-backend:latest
+          # image: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/zephyrguard-backend:latest
           # For Docker Hub (alternative):
-          # image: <dockerhub-username>/investiq-backend:latest
+          # image: <dockerhub-username>/zephyrguard-backend:latest
           # For local testing (build and load image):
-          image: investiq-backend:latest
+          image: zephyrguard-backend:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
               name: http
           envFrom:
             - configMapRef:
-                name: investiq-config
+                name: zephyrguard-config
             - secretRef:
-                name: investiq-secrets
+                name: zephyrguard-secrets
           env:
             # DATABASE_URL is now stored in secrets (more secure than ConfigMap)
             # This ensures password consistency and security
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: investiq-secrets
+                  name: zephyrguard-secrets
                   key: DATABASE_URL
             - name: REDIS_URL
               valueFrom:
                 configMapKeyRef:
-                  name: investiq-config
+                  name: zephyrguard-config
                   key: REDIS_URL
           livenessProbe:
             httpGet:
@@ -78,7 +78,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: backend
-  namespace: investiq
+  namespace: zephyrguard
   labels:
     app: backend
     component: api

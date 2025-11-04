@@ -9,10 +9,10 @@ This directory contains scripts for database initialization and data loading.
 
    ```bash
    # For local PostgreSQL
-   DATABASE_URL=postgresql://user:password@localhost:5432/investiq
+   DATABASE_URL=postgresql://user:password@localhost:5432/zephyrguard
 
    # For Kubernetes PostgreSQL
-   DATABASE_URL=postgresql://investiq:password@postgres.investiq.svc.cluster.local:5432/investiq_db
+   DATABASE_URL=postgresql://zephyrguard:password@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 
    # For local SQLite (development)
    DATABASE_URL=sqlite:///./app.db
@@ -90,7 +90,7 @@ The script automatically detects common column names:
 docker-compose up -d postgres
 
 # 2. Set environment variable
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 
 # 3. Initialize database
 cd backend
@@ -104,13 +104,13 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # 1. Ensure PostgreSQL is deployed
-kubectl get pods -n investiq | grep postgres
+kubectl get pods -n zephyrguard | grep postgres
 
 # 2. Port-forward to access database locally (if needed)
-kubectl port-forward -n investiq svc/postgres 5432:5432
+kubectl port-forward -n zephyrguard svc/postgres 5432:5432
 
 # 3. Set DATABASE_URL for Kubernetes database
-export DATABASE_URL=postgresql://investiq:changeme@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:changeme@localhost:5432/zephyrguard_db
 
 # 4. Run initialization (from your local machine)
 cd backend
@@ -124,13 +124,13 @@ poetry run python scripts/load_csv_data.py ../data/transactions.csv
 
 ```bash
 # Copy CSV file to pod
-kubectl cp data/transactions.csv investiq/postgres-0:/tmp/transactions.csv
+kubectl cp data/transactions.csv zephyrguard/postgres-0:/tmp/transactions.csv
 
 # Copy scripts to pod
-kubectl cp backend/scripts postgres-0:/tmp/scripts -n investiq
+kubectl cp backend/scripts postgres-0:/tmp/scripts -n zephyrguard
 
 # Exec into pod and run script
-kubectl exec -it postgres-0 -n investiq -- python /tmp/scripts/load_csv_data.py /tmp/transactions.csv
+kubectl exec -it postgres-0 -n zephyrguard -- python /tmp/scripts/load_csv_data.py /tmp/transactions.csv
 ```
 
 ## Database Connection
@@ -155,7 +155,7 @@ postgresql://username:password@localhost:5432/database_name
 **Kubernetes PostgreSQL:**
 
 ```
-postgresql://username:password@postgres.investiq.svc.cluster.local:5432/investiq_db
+postgresql://username:password@postgres.zephyrguard.svc.cluster.local:5432/zephyrguard_db
 ```
 
 **Environment Variables:**
@@ -177,8 +177,8 @@ psql $DATABASE_URL -c "SELECT version();"
 docker-compose ps postgres
 
 # Check PostgreSQL pod (Kubernetes)
-kubectl get pods -n investiq | grep postgres
-kubectl logs postgres-0 -n investiq
+kubectl get pods -n zephyrguard | grep postgres
+kubectl logs postgres-0 -n zephyrguard
 ```
 
 ### Table Creation Errors

@@ -24,7 +24,7 @@ cp .env.example .env
 
 **Minimum for local dev:**
 ```bash
-DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 REDIS_URL=redis://localhost:6379/0
 ```
 
@@ -79,7 +79,7 @@ export GOOGLE_API_KEY=your-api-key-here
 
 # 2. Start LLM service
 cd backend/llm-service
-export DATABASE_URL=postgresql://investiq:investiq123@localhost:5432/investiq_db
+export DATABASE_URL=postgresql://zephyrguard:zephyrguard123@localhost:5432/zephyrguard_db
 uvicorn main:app --port 8000
 
 # 3. Test endpoint (in another terminal)
